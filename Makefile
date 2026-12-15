@@ -1,4 +1,4 @@
-.PHONY: help setup dev frontend backend lint build clean clean-build clean-node clean-docker clean-all docker-build docker-run
+.PHONY: help setup dev frontend backend lint build clean clean-build clean-node clean-docker clean-all docker-build docker-run frontend-deadcode
 
 help:
 	@echo "Kanban Project - Available Commands"
@@ -10,6 +10,7 @@ help:
 	@echo "build              Build production artifacts (runs lint first)"
 	@echo "lint               Run all linters"
 	@echo "frontend-lint      Run frontend linter only"
+	@echo "frontend-deadcode  Detect unused files, exports, and dependencies (knip)"
 	@echo "clean              Remove build artifacts (alias for clean-build)"
 	@echo "clean-build        Remove build artifacts only"
 	@echo "clean-node         Remove node_modules and npm cache"
@@ -43,6 +44,11 @@ frontend-lint:
 	@echo "🔍 Running frontend linter..."
 	cd frontend && npm run lint
 	@echo "✅ Frontend linting passed!"
+
+frontend-deadcode:
+	@echo "🔍 Scanning frontend for dead code (knip)..."
+	cd frontend && npm run knip
+	@echo "✅ Dead-code scan complete!"
 
 backend-dev:
 	cd backend/kanban && go run ./cmd/server
