@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 kanban
+
+# Runtime/build artifacts that should exist locally but not be tracked
+backend/kanban/tasks.db
+frontend/tsconfig.app.tsbuildinfo
+frontend/tsconfig.node.tsbuildinfo
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
