@@ -45,14 +45,14 @@ frontend-lint:
 	@echo "✅ Frontend linting passed!"
 
 backend-dev:
-	cd backend && go run ./kanban/cmd/server
+	cd backend/kanban && go run ./cmd/server
 
 # Individual servers
 frontend:
 	cd frontend && npm run dev
 
 backend:
-	cd backend && go run ./kanban/cmd/server
+	cd backend/kanban && go run ./cmd/server
 
 # Linting
 lint: frontend-lint
@@ -64,7 +64,7 @@ build: frontend-lint
 	@echo "Building frontend..."
 	cd frontend && npm run build
 	@echo "Building backend..."
-	cd backend && CGO_ENABLED=1 go build -o ./bin/kanban-server ./kanban/cmd/server
+	cd backend/kanban && CGO_ENABLED=1 go build -o ../bin/kanban-server ./cmd/server
 	@echo "✅ Build complete!"
 
 # Clean artifacts
